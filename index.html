@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Belt Weigher Digital Twin</title>
+<meta name="claude:search" content="Industrial digital twin proof of concept for a belt conveyor weigher: 3D model of two conveyors with weighbridge, load cells, speed sensor and panels, structured equipment tags, an illustrative engineering schematic, a knowledge graph, dynamic trends, a physics-based model with live equations, and diagnostics. Selecting an asset synchronizes every view; a Presentation Mode plays a deterministic 60-second demonstration. All data is simulated. Deep-navy control-room interface.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/workspace.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<header class="hdr">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" fill="#0f2a55"/><path d="M7 20h18M9 20l2-6h10l2 6" stroke="#42dcff" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="11" cy="23" r="1.8" fill="#3b82f6"/><circle cx="21" cy="23" r="1.8" fill="#3b82f6"/><path d="M16 9v5" stroke="#42dcff" stroke-width="2" stroke-linecap="round"/></svg>
+    <div>
+      <h1>Belt Weigher Digital Twin</h1>
+      <span class="site" id="siteName">Demonstration Site</span>
+    </div>
+  </div>
+  <div class="status">
+    <span class="pill" id="stSys"><i></i><span>System</span></span>
+    <select id="layouts" aria-label="Layout"><option value="guided">Guided demo</option><option disabled selected>Layout</option><option>Balanced</option><option>Graph focus</option><option>3D focus</option><option>Model focus</option><option value="reset">Reset layout</option></select>
+    <button class="chipbtn acc present-btn" id="playFilm" title="Presentation Mode: deterministic 60-second demonstration for screen recording">▶ Film</button>
+  </div>
+  <div class="hkpis" id="hkpis"></div>
+  <div class="hright">
+    <div class="clock"><b id="clkTime">--:--:--</b><span id="clkDate"></span></div>
+    <div class="runbar">
+      <button id="btnRun" class="ib" aria-label="Pause" title="Pause / resume"><svg viewBox="0 0 24 24"><path id="runIcon" d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg></button>
+      <div class="seg" role="group" aria-label="Time acceleration"><button data-speed="1" class="on">×1</button><button data-speed="5">×5</button><button data-speed="20">×20</button></div>
+      <span class="simt" id="simT">t = 0 s</span>
+    </div>
+  </div>
+</header>
+
+<nav class="nav" id="nav" aria-label="Sections"></nav>
+
+<main class="ws" id="ws">
+  <section class="panel stage" id="pStage">
+    <div class="ph"><h2>3D Assets <span class="muted">· CV-101 → CH-102 → CV-102</span></h2>
+      <div class="tools">
+        <div class="seg sm" role="group" aria-label="Camera views"><button data-view="overview" class="on">Overall</button><button data-view="station">Weighing</button><button data-view="transfer">Transfer</button><button data-view="cv2">CV-102</button><button data-view="top">Plan</button></div>
+        <button class="chipbtn acc" id="btnSim">Controls</button>
+      </div>
+    </div>
+    <div class="viewport" id="viewport"><div class="loading" id="loading3d">Loading 3D twin…</div>
+      <div class="vp-ctl" role="group" aria-label="3D tags"><span>Tags</span><div class="seg sm"><button data-tags="off" title="Hide all tags">None</button><button data-tags="key" class="on" title="Key tags; value on the selected tag only">Key</button><button data-tags="all" title="Every tag with its live value">Detailed</button></div></div>
+      <aside class="selcard" id="selCard" hidden></aside>
+      <div class="demo-cap" id="demoCap"><b id="capT"></b><span id="capS"></span></div>
+      <div class="legend3d"><span><i style="background:#e6edf6"></i>Weighbridge</span><span><i style="background:#3b82f6"></i>Load cells (colour = load ratio)</span><span><i style="background:#50dfbf"></i>Sensors</span><span><i style="background:#ffbe55"></i>Fault</span></div>
+    </div>
+  </section>
+
+  <aside class="panel" id="pInsp"></aside>
+  <section class="panel" id="pKG"></section>
+  <section class="panel" id="pPID"></section>
+  <section class="panel" id="pTrends"></section>
+  <section class="panel" id="pEq"></section>
+  <section class="panel" id="pInstr"></section>
+  <section class="panel" id="pDiag"></section>
+  <section class="panel" id="pReport"></section>
+</main>
+
+<div class="drawer" id="drawer" hidden>
+  <div class="dh"><h2>Simulation controls</h2><button class="ib" id="drawerClose" aria-label="Close">×</button></div>
+  <div class="db" id="drawerBody"></div>
+</div>
+<div class="modal" id="eqModal" hidden><div class="mcard" id="eqModalCard"></div></div>
+<div class="demobar" id="demoBar" role="toolbar" aria-label="Presentation controls"></div>
+<div class="pocbadge" title="Proof of concept. All data is simulated; no plant connectivity, validated accuracy, graph database or AI agent is claimed.">Digital Twin PoC <i>|</i> Simulated Data</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" defer></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
+

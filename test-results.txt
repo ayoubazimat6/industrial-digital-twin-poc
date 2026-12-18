@@ -1,0 +1,135 @@
+TAP version 13
+# Subtest: 20 ms simulation step
+ok 1 - 20 ms simulation step
+  ---
+  duration_ms: 2.1405
+  ...
+# Subtest: demo completes after 3000 steps
+ok 2 - demo completes after 3000 steps
+  ---
+  duration_ms: 0.1545
+  ...
+# Subtest: repeatable simulation
+ok 3 - repeatable simulation
+  ---
+  duration_ms: 1.0297
+  ...
+# Subtest: repeatable chapter layouts
+ok 4 - repeatable chapter layouts
+  ---
+  duration_ms: 0.1785
+  ...
+# Subtest: preset order
+ok 5 - preset order
+  ---
+  duration_ms: 0.1761
+  ...
+# Subtest: 30 s · mass
+ok 6 - 30 s · mass
+  ---
+  duration_ms: 0.2484
+  ...
+# Subtest: 30 s · flow error
+ok 7 - 30 s · flow error
+  ---
+  duration_ms: 0.1111
+  ...
+# Subtest: 30 s · mass error
+ok 8 - 30 s · mass error
+  ---
+  duration_ms: 0.0962
+  ...
+# Subtest: 45 s · mass
+ok 9 - 45 s · mass
+  ---
+  duration_ms: 0.123
+  ...
+# Subtest: 45 s · flow error
+ok 10 - 45 s · flow error
+  ---
+  duration_ms: 0.2213
+  ...
+# Subtest: 45 s · mass error
+ok 11 - 45 s · mass error
+  ---
+  duration_ms: 0.1307
+  ...
+# Subtest: 60 s · mass
+ok 12 - 60 s · mass
+  ---
+  duration_ms: 0.1056
+  ...
+# Subtest: 60 s · flow error
+ok 13 - 60 s · flow error
+  ---
+  duration_ms: 0.1558
+  ...
+# Subtest: 60 s · mass error
+ok 14 - 60 s · mass error
+  ---
+  duration_ms: 0.1778
+  ...
+# Subtest: Equipment IDs and metadata references
+ok 15 - Equipment IDs and metadata references
+  ---
+  duration_ms: 4.1264
+  ...
+# Subtest: Graph has no dangling, isolated or duplicate nodes or edges
+ok 16 - Graph has no dangling, isolated or duplicate nodes or edges
+  ---
+  duration_ms: 1.0421
+  ...
+# Subtest: Equations reference known assets and quantities
+ok 17 - Equations reference known assets and quantities
+  ---
+  duration_ms: 73.8818
+  ...
+# Subtest: Narrative boundaries and persistent offset
+ok 18 - Narrative boundaries and persistent offset
+  ---
+  duration_ms: 84.9625
+  ...
+# Subtest: Load, force, speed, calculated flow and integral over all 3000 steps
+ok 19 - Load, force, speed, calculated flow and integral over all 3000 steps
+  ---
+  duration_ms: 32.8004
+  ...
+# Subtest: Two film replays give identical 300-sample histories
+ok 20 - Two film replays give identical 300-sample histories
+  ---
+  duration_ms: 40.478
+  ...
+# Subtest: Frame-independent simulated bias and final reference difference
+ok 21 - Frame-independent simulated bias and final reference difference
+  ---
+  duration_ms: 18.7092
+  ...
+# Subtest: Fit and glyph clearance at 800 x 156
+ok 22 - Fit and glyph clearance at 800 x 156
+  ---
+  duration_ms: 240.1783
+  ...
+# Subtest: Fit and glyph clearance at 1122 x 213
+ok 23 - Fit and glyph clearance at 1122 x 213
+  ---
+  duration_ms: 195.3895
+  ...
+# Subtest: Fit and glyph clearance at 1580 x 874
+ok 24 - Fit and glyph clearance at 1580 x 874
+  ---
+  duration_ms: 106.9592
+  ...
+# Subtest: Fit and glyph clearance at 1110 x 737
+ok 25 - Fit and glyph clearance at 1110 x 737
+  ---
+  duration_ms: 95.4308
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 876.1131
